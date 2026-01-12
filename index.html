@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eu Te Amo 💖</title>
+
   <style>
     * {
       margin: 0;
       padding: 0;
-      overflow: hidden;
       box-sizing: border-box;
       font-family: Arial, Helvetica, sans-serif;
     }
@@ -15,6 +16,7 @@
     body {
       background: #000;
       cursor: pointer;
+      overflow: hidden;
     }
 
     /* Fundo com texto repetido */
@@ -38,12 +40,8 @@
     }
 
     @keyframes move {
-      from {
-        transform: translateY(0);
-      }
-      to {
-        transform: translateY(-200px);
-      }
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
     }
 
     /* Caixa central */
@@ -53,6 +51,7 @@
       left: 50%;
       transform: translate(-50%, -50%);
       max-width: 500px;
+      width: 90%;
       padding: 30px 35px;
       background: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(6px);
@@ -62,13 +61,13 @@
       color: #fff;
       z-index: 3;
       box-shadow: 0 0 25px rgba(255, 77, 166, 0.4);
-      pointer-events: none; /* não atrapalha o clique */
+      pointer-events: none;
     }
 
     .love-box h1 {
       color: #ff4da6;
       margin-bottom: 15px;
-      font-size: 28px;
+      font-size: 32px;
     }
 
     .love-box p {
@@ -97,6 +96,34 @@
         opacity: 0;
       }
     }
+
+    /* ==========================
+       RESPONSIVO (CELULAR)
+       ========================== */
+    @media (max-width: 600px) {
+      .background span {
+        font-size: 16px;
+        padding: 6px 10px;
+      }
+
+      .love-box {
+        padding: 22px 20px;
+        border-radius: 14px;
+      }
+
+      .love-box h1 {
+        font-size: 26px;
+      }
+
+      .love-box p {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .particle {
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -108,7 +135,7 @@
     <h1>❤️</h1>
     <p>
       Eu te amo mais do que consigo explicar em palavras.<br><br>
-      Eu faria de tudo por você<br><br>
+      Eu faria de tudo por você.<br><br>
       Estou disposto a ser a melhor pessoa desse mundo,
       a mudar, crescer e aprender,
       apenas para ver um sorriso seu.<br><br>
@@ -119,22 +146,25 @@
   <script>
     const bg = document.getElementById("background");
 
+    const isMobile = window.innerWidth < 600;
+    const amount = isMobile ? 2500 : 5000;
+
     // Preenche o fundo com "EU TE AMO"
-    for (let i = 0; i < 5000; i++) {
+    for (let i = 0; i < amount; i++) {
       const span = document.createElement("span");
       span.innerText = "EU TE AMO";
       bg.appendChild(span);
     }
 
-    // Explosão ao clicar
+    // Explosão ao clicar / tocar
     document.addEventListener("click", (e) => {
-      for (let i = 0; i < 50; i++) {
+      for (let i = 0; i < (isMobile ? 30 : 50); i++) {
         const particle = document.createElement("div");
         particle.className = "particle";
         particle.innerText = "EU TE AMO ❤️";
 
         const angle = Math.random() * 2 * Math.PI;
-        const distance = Math.random() * 200;
+        const distance = Math.random() * 160;
 
         particle.style.left = e.clientX + "px";
         particle.style.top = e.clientY + "px";
@@ -143,9 +173,7 @@
 
         document.body.appendChild(particle);
 
-        setTimeout(() => {
-          particle.remove();
-        }, 1200);
+        setTimeout(() => particle.remove(), 1200);
       }
     });
   </script>
