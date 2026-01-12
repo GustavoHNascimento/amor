@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Eu Te Amo 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #000;
+      cursor: pointer;
+    }
+
+    /* Fundo com texto repetido */
+    .background {
+      position: fixed;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      display: flex;
+      flex-wrap: wrap;
+      animation: move 10s linear infinite;
+      z-index: 1;
+    }
+
+    .background span {
+      color: rgba(255, 0, 120, 0.35);
+      font-size: 22px;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    @keyframes move {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-200px);
+      }
+    }
+
+    /* Caixa central */
+    .love-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 500px;
+      padding: 30px 35px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 77, 166, 0.4);
+      border-radius: 16px;
+      text-align: center;
+      color: #fff;
+      z-index: 3;
+      box-shadow: 0 0 25px rgba(255, 77, 166, 0.4);
+      pointer-events: none; /* não atrapalha o clique */
+    }
+
+    .love-box h1 {
+      color: #ff4da6;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .love-box p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #f5f5f5;
+    }
+
+    /* Partículas da explosão */
+    .particle {
+      position: absolute;
+      color: #ff4da6;
+      font-size: 18px;
+      pointer-events: none;
+      animation: explode 1.2s ease-out forwards;
+      z-index: 2;
+    }
+
+    @keyframes explode {
+      from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y)) scale(0.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background" id="background"></div>
+
+  <!-- Caixa de texto central -->
+  <div class="love-box">
+    <h1>❤️</h1>
+    <p>
+      Eu te amo mais do que consigo explicar em palavras.<br><br>
+      Eu faria de tudo por você<br><br>
+      Estou disposto a ser a melhor pessoa desse mundo,
+      a mudar, crescer e aprender,
+      apenas para ver um sorriso seu.<br><br>
+      Você é e sempre será muito importante pra mim.
+    </p>
+  </div>
+
+  <script>
+    const bg = document.getElementById("background");
+
+    // Preenche o fundo com "EU TE AMO"
+    for (let i = 0; i < 5000; i++) {
+      const span = document.createElement("span");
+      span.innerText = "EU TE AMO";
+      bg.appendChild(span);
+    }
+
+    // Explosão ao clicar
+    document.addEventListener("click", (e) => {
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement("div");
+        particle.className = "particle";
+        particle.innerText = "EU TE AMO ❤️";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 200;
+
+        particle.style.left = e.clientX + "px";
+        particle.style.top = e.clientY + "px";
+        particle.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        particle.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+          particle.remove();
+        }, 1200);
+      }
+    });
+  </script>
+
+</body>
+</html>
